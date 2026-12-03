@@ -1,0 +1,172 @@
+# Creative Web Architect — Universal AI Agent Skill
+
+A cross-harness **Agent Skill** (`agentskills.io` open standard) that stops AI coding agents from generating generic one-shot SaaS templates and guides them through a disciplined **5-Phase Art Direction, Visualization, and Scene-by-Scene Build Workflow**—complete with structured **commands** for planning, building, debugging, tuning, remixing, and rectifying vision mismatches.
+
+Instead of treating websites like stacked documents, this skill trains any AI agent to act as an **Art Director + Creative Technologist**—planning tactile/spatial metaphors, sketching ASCII wireframes and scroll keyframe tables, validating a live Style Tile in the browser, and iteratively crafting one 60fps scene at a time with real usability guardrails.
+
+---
+
+## Built-In Commands (Works in Every AI Harness)
+
+Invoke commands directly in chat (`cwa <cmd> ...`) in **any** harness, or via native slash commands (`/cwa-<cmd> ...`) in harnesses that support custom command folders (Claude Code, Cursor, OpenCode, Windsurf):
+
+| Command | Native Slash Command | What It Does |
+| :--- | :--- | :--- |
+| **`cwa plan [topic]`** | `/cwa-plan` | Runs Phase 1 (5 discovery questions + 3 distinct concept pitches) and Phase 2 (validated `CREATIVE_SPEC.md` with ASCII wireframes & scroll keyframes). |
+| **`cwa scaffold`** | `/cwa-scaffold` | Runs Phase 3 (minimal right-sized stack, isolated scene modules, `BUILD_LOG.md`, and a **Live Style Tile** preview in your browser). |
+| **`cwa build <scene\|next>`** | `/cwa-build` | Builds strictly **one** scene from `CREATIVE_SPEC.md` (e.g., `cwa build 02` or `cwa build next`), self-verifies 60fps & mobile, updates `BUILD_LOG.md`, and pauses for critique. |
+| **`cwa debug <scene> [issue]`** | `/cwa-debug` | Runs static code scans + surgical root-cause debugging for scroll pins, FPS lag, Canvas DPR/clicks, 3D glitches, reactive state, or mobile touch traps without breaking other scenes. |
+| **`cwa realign <scene\|global> [notes]`** | `/cwa-realign` | **Vision Mismatch Recovery:** Freezes code edits, pinpoints the exact disconnect (metaphor, layout, mood, motion, or interaction), shows an updated ASCII wireframe & Before/After delta, syncs `CREATIVE_SPEC.md` first, and *then* patches code. |
+| **`cwa tune <scene> [feel]`** | `/cwa-tune` | Micro-polishes easing curves, scroll scrub feel, pin pacing, hover spring, tactile grain, or opt-in Web Audio cues when layout is already right. |
+| **`cwa remix <scene>`** | `/cwa-remix` | **Anti-Slop Rescue:** Pitches 3 bolder editorial, scroll-choreographed, or playful upgrades when a working scene still feels too generic. |
+| **`cwa audit [scene\|all]`** | `/cwa-audit` | Runs automated static scans (`scripts/audit_project.mjs`) + the full Phase 5 UX, performance, mobile, and accessibility QA scorecard. |
+| **`cwa status`** | `/cwa-status` | Runs `scripts/cwa_status.mjs` to inspect `CREATIVE_SPEC.md` & `BUILD_LOG.md` and show phase/scene progress plus the recommended next command. |
+
+---
+
+## How the 5-Phase Gatekeeper Workflow Works
+
+Every phase ends with a hard **GATE**—the agent must pause and get your approval before moving forward:
+
+| Phase | What Happens | Deliverable |
+| :--- | :--- | :--- |
+| **Phase 1: Discovery & Pitch** | Asks 5 focused questions about subject, mood, personal motifs, asset reality, and playfulness dial; pitches **3 distinct concepts** from different archetypes. | 3 Bold Concepts |
+| **Phase 2: Visual & Motion Blueprint** | Creates `CREATIVE_SPEC.md` with design tokens, asset matrix, **Desktop + Mobile ASCII wireframes**, scroll keyframe tables, state/navigation map, and UX guardrails. Validated via `scripts/validate_spec.mjs`. | Validated `CREATIVE_SPEC.md` |
+| **Phase 3: Stack, Scaffold & Style Tile** | Picks the lightest right-sized stack, scaffolds isolated scene modules, initializes `BUILD_LOG.md`, and builds a **Live Style Tile** so you verify fonts, palette, textures, and easing curves in the browser first. | Modular Scaffold + Style Tile |
+| **Phase 4: Scene-by-Scene Build** | Builds **strictly ONE scene per iteration**, verifying 60fps GPU transforms, clear affordances, reactive state, mobile touch, and reduced motion before asking for your critique. | Approved Scenes + `BUILD_LOG.md` |
+| **Phase 5: Polish & QA Audit** | Audits perceived load (`< 1.5s`), Fast-Path escape hatch (e.g., Gallery/List toggle), bidirectional back-navigation, offscreen loop pausing, audio muting, and accessibility. | Release-Ready Site |
+
+---
+
+## Skill Package Structure
+
+Built to the open **Agent Skills (`agentskills.io`)** specification with progressive disclosure so agents only load heavy references in the phase or command that needs them:
+
+```text
+creative-web-architect/
+├── SKILL.md                                   # Core 5-phase instructions, Command Router & YAML metadata
+├── README.md                                  # Installation, commands & usage guide
+├── LICENSE                                    # MIT License
+├── commands/                                  # Portable /cwa-* native slash command files
+│   ├── cwa-plan.md
+│   ├── cwa-scaffold.md
+│   ├── cwa-build.md
+│   ├── cwa-debug.md
+│   ├── cwa-realign.md
+│   ├── cwa-tune.md
+│   ├── cwa-remix.md
+│   ├── cwa-audit.md
+│   └── cwa-status.md
+├── references/
+│   ├── commands.md                            # Exact step-by-step playbooks for all 9 commands
+│   ├── archetypes.md                          # 6 creative archetypes + playfulness selection matrix
+│   ├── visualization-guide.md                 # ASCII wireframe grammar, scroll tracks, state maps & Style Tile
+│   ├── motion-and-interaction-recipes.md      # GSAP, Lenis, 60fps Canvas, lightweight 3D, grain & audio recipes
+│   └── ux-guardrails-and-qa.md                # Fast-path UX, affordances, reactive state, perf & QA checklists
+├── assets/
+│   ├── CREATIVE_SPEC.template.md              # Structured Phase 2 blueprint template
+│   └── SCENE_CHECKLIST.template.md            # Cross-session BUILD_LOG.md & Vision Realignment tracker
+└── scripts/
+    ├── validate_spec.mjs                      # Zero-dependency Phase 2 CREATIVE_SPEC.md validator
+    ├── cwa_status.mjs                         # Zero-dependency project phase & scene status dashboard
+    ├── audit_project.mjs                      # Zero-dependency static motion, asset & anti-slop code auditor
+    └── install.mjs                            # Zero-dependency cross-harness skill & command installer CLI
+```
+
+---
+
+## Installation (Works on Any AI Harness)
+
+### Option 1: Built-in Cross-Harness Installer (Local Clone)
+Requires Node.js 18+ (zero external npm packages). Automatically installs native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
+
+```bash
+# See all supported harnesses and their discovery paths
+node scripts/install.mjs --list
+
+# Install into a specific project (universal .agents/skills — Antigravity, Codex, Cursor, etc.)
+node scripts/install.mjs --target agents --dest /path/to/your-project
+
+# Install globally for Antigravity, Claude Code, and Cursor (+ native slash commands)
+node scripts/install.mjs --target antigravity,claude,cursor --global
+
+# Install for all supported harnesses in a project
+node scripts/install.mjs --target all --dest /path/to/your-project
+```
+
+Supported `--target` values: `agents`, `antigravity`, `claude`, `cursor`, `windsurf`, `codex`, `copilot`, `gemini`, `opencode`, or `all`. Add `--mode symlink` to link instead of copying, or `--dry-run` to preview destinations.
+
+### Option 2: `npx skills add` (When Hosted on GitHub)
+Because `SKILL.md` sits at the repository root, once pushed to GitHub it works directly with the `skills` CLI:
+
+```bash
+npx skills add <your-github-username>/creative-web-architect
+```
+
+### Option 3: Manual Copy by Harness
+
+Copy this folder (named `creative-web-architect`) into your harness's skills directory (and optionally copy `commands/cwa-*.md` into its native commands folder):
+
+| AI Harness | Project-Local Skill Path | Native Slash Commands Path | Global Skill Path |
+| :--- | :--- | :--- | :--- |
+| **Google Antigravity** | `.agents/skills/creative-web-architect/` | Routed via `SKILL.md` (`cwa <cmd>`) | `~/.gemini/config/skills/creative-web-architect/` |
+| **Claude Code** | `.claude/skills/creative-web-architect/` | `.claude/commands/` (`/cwa-*`) | `~/.claude/skills/creative-web-architect/` |
+| **Cursor** | `.cursor/skills/creative-web-architect/` | `.cursor/commands/` (`/cwa-*`) | `~/.cursor/skills/creative-web-architect/` |
+| **Windsurf** | `.windsurf/skills/creative-web-architect/` | `.windsurf/workflows/` (`/cwa-*`) | `~/.codeium/windsurf/skills/creative-web-architect/` |
+| **OpenAI Codex CLI** | `.agents/skills/creative-web-architect/` | Routed via `SKILL.md` (`cwa <cmd>`) | `~/.codex/skills/creative-web-architect/` |
+| **GitHub Copilot** | `.github/skills/creative-web-architect/` | Routed via `SKILL.md` (`cwa <cmd>`) | `~/.copilot/skills/creative-web-architect/` |
+| **Gemini CLI** | `.gemini/skills/creative-web-architect/` | Routed via `SKILL.md` (`cwa <cmd>`) | `~/.gemini/skills/creative-web-architect/` |
+| **OpenCode** | `.opencode/skills/creative-web-architect/` | `.opencode/commands/` (`/cwa-*`) | `~/.config/opencode/skills/creative-web-architect/` |
+
+### Option 4: Web Chat Interfaces (ChatGPT, Claude.ai, Gemini Web)
+Upload or paste `SKILL.md` into Project Instructions / Custom Gem / System Prompt, attach `references/` and `assets/` as knowledge files, and use the `cwa <cmd>` chat commands directly.
+
+---
+
+## Helper CLI Scripts (Zero Dependencies)
+
+Both you and your AI agent can run these directly in any web project:
+
+```bash
+# 1. Validate Phase 2 CREATIVE_SPEC.md before scaffolding
+node path/to/creative-web-architect/scripts/validate_spec.mjs CREATIVE_SPEC.md
+
+# 2. Check project phase, approved vs. pending scenes, and next recommended command
+node path/to/creative-web-architect/scripts/cwa_status.mjs
+
+# 3. Static scan a scene or full src/ folder for GIFs, layout-thrashing CSS, leaked rAF/ScrollTrigger, uncapped DPR, or missing reduced-motion
+node path/to/creative-web-architect/scripts/audit_project.mjs src
+```
+
+---
+
+## Example Session Flow
+
+```text
+You: cwa plan personal portfolio for a creative developer who loves analog cameras and botanical gardens
+AI:  [Asks 5 focused questions -> Pitches 3 distinct concepts -> Waits at GATE 1 -> Writes & validates CREATIVE_SPEC.md -> Waits at GATE 2]
+
+You: cwa scaffold
+AI:  [Scaffolds Vite + GSAP + Canvas + BUILD_LOG.md + Live Style Tile -> Waits at GATE 3]
+
+You: cwa build 01
+AI:  [Builds Scene 01 cleanly -> Self-audits -> Updates BUILD_LOG.md -> Waits at GATE 4]
+
+You: cwa realign 01 the camera viewfinder feels too dark and corporate; I pictured warm sunlit cream paper with playful viewfinder ticks
+AI:  [Freezes code edits -> Pinpoints Aesthetic + Density mismatch -> Draws updated ASCII wireframe + Before/After diff -> Waits for confirmation -> Syncs CREATIVE_SPEC.md -> Patches Scene 01]
+
+You: cwa tune 01 make the scroll zoom snappier and add subtle shutter click hover feedback
+AI:  [Adjusts easing/scrub/Web Audio cue -> Reports exact parameter deltas]
+
+You: cwa debug 02 the sticky gallery jumps slightly when scrolling back up on mobile
+AI:  [Runs audit_project.mjs -> Identifies overflow/matchMedia root cause -> Applies surgical fix -> Logs fix]
+
+You: cwa audit all
+AI:  [Runs static scanner + full Phase 5 QA scorecard]
+```
+
+---
+
+## License
+
+[MIT](./LICENSE)
