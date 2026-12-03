@@ -4,11 +4,15 @@
  * Zero-dependency Node.js (18+) script that installs the creative-web-architect
  * skill (and native slash commands where supported) into any major AI coding harness.
  *
- * Usage:
+ * Repository: https://github.com/Buezeth/creative-web-architect
+ *
+ * Usage (no clone required):
+ *   npx -y github:Buezeth/creative-web-architect -- --target antigravity,claude,cursor --global
+ *   npx -y github:Buezeth/creative-web-architect -- --target all --dest /path/to/project
+ *   npx -y github:Buezeth/creative-web-architect -- --list
+ *
+ * Usage (from local clone):
  *   node scripts/install.mjs --target antigravity --dest /path/to/project
- *   node scripts/install.mjs --target claude,cursor --global
- *   node scripts/install.mjs --target all --dest /path/to/project
- *   node scripts/install.mjs --list
  */
 
 import fs from "node:fs";
@@ -91,8 +95,10 @@ const SKILL_ENTRIES = [
 function printHelp() {
   console.log(`
 Creative Web Architect — Cross-Harness Skill & Command Installer
+Repo: https://github.com/Buezeth/creative-web-architect
 
 Usage:
+  npx -y github:Buezeth/creative-web-architect -- [options]
   node scripts/install.mjs [options]
 
 Options:
@@ -100,16 +106,18 @@ Options:
                     Supported: ${Object.keys(HARNESS_TARGETS).join(", ")}, all
   --dest <dir>      Target project root directory for local install (default: cwd)
   --global          Install into your user home directory instead of a project
-  --mode <type>     "copy" (default) or "symlink"
+  --scope <type>    "project" (default) or "global" (alias for --global)
+  --mode <type>     "copy" (default) or "symlink" (local clones only)
   --no-commands     Skip installing native /cwa-* slash command files (Claude/Cursor/OpenCode/Windsurf)
   --dry-run         Show planned install paths without writing files
   --list            List all supported harnesses and their install paths
   --help            Show this help message
 
 Examples:
-  node scripts/install.mjs --target antigravity --dest ../my-portfolio
-  node scripts/install.mjs --target claude,cursor --global
-  node scripts/install.mjs --target all --dest ../my-portfolio --dry-run
+  npx -y github:Buezeth/creative-web-architect -- --target antigravity,claude,cursor --global
+  npx -y github:Buezeth/creative-web-architect -- --target all
+  npx -y github:Buezeth/creative-web-architect -- --target agents --dest ../my-portfolio
+  node scripts/install.mjs --target claude --mode symlink --dest ../my-portfolio
 `);
 }
 
@@ -141,9 +149,17 @@ function parseArgs(argv) {
 
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i];
+    if (arg === "--") continue;
     if (arg === "--help" || arg === "-h") opts.help = true;
     else if (arg === "--list") opts.list = true;
     else if (arg === "--global" || arg === "-g") opts.global = true;
+    else if (arg === "--scope") {
+      const val = (argv[++i] || "").toLowerCase();
+      if (val !== "global" && val !== "project") {
+        throw new Error("--scope must be 'project' or 'global'");
+      }
+      opts.global = val === "global";
+    }
     else if (arg === "--dry-run") opts.dryRun = true;
     else if (arg === "--no-commands") opts.withCommands = false;
     else if (arg === "--target" || arg === "-t") {
@@ -185,6 +201,12 @@ function installSkillToPath(targetDir, mode, dryRun) {
   const isInsideRepo = resolvedTarget.startsWith(REPO_ROOT + path.sep);
   if (isInsideRepo && mode === "symlink") {
     throw new Error(`Cannot symlink repository inside itself: ${resolvedTarget}`);
+  }
+  const isEphemeralNpxCache = /[/\\]_npx[/\\]/i.test(REPO_ROOT);
+  if (isEphemeralNpxCache && mode === "symlink") {
+    throw new Error(
+      "Cannot use --mode symlink when running via ephemeral npx cache. Use --mode copy (default) or clone the repo locally first."
+    );
   }
 
   if (dryRun) {

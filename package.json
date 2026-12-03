@@ -1,0 +1,45 @@
+{
+  "name": "creative-web-architect",
+  "version": "1.1.0",
+  "description": "Universal AI Agent Skill (agentskills.io) for planning, visualizing, building, debugging, tuning, and realigning distinctive interactive websites one scene at a time.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Buezeth",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Buezeth/creative-web-architect.git"
+  },
+  "homepage": "https://github.com/Buezeth/creative-web-architect#readme",
+  "bugs": {
+    "url": "https://github.com/Buezeth/creative-web-architect/issues"
+  },
+  "bin": {
+    "creative-web-architect": "./scripts/install.mjs"
+  },
+  "files": [
+    "SKILL.md",
+    "LICENSE",
+    "README.md",
+    "commands/",
+    "references/",
+    "assets/",
+    "scripts/"
+  ],
+  "keywords": [
+    "agent-skills",
+    "agentskills",
+    "ai-skill",
+    "claude-code",
+    "cursor",
+    "antigravity",
+    "windsurf",
+    "codex",
+    "opencode",
+    "creative-coding",
+    "web-design",
+    "gsap"
+  ],
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}

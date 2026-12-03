@@ -12,7 +12,8 @@ compatibility: >-
   Windsurf, Codex CLI, GitHub Copilot, Gemini CLI, and OpenCode. Optional Node.js 18+ for
   spec validation, status, code auditing, and cross-harness installer scripts.
 metadata:
-  author: creative-web-architect
+  author: Buezeth
+  repository: https://github.com/Buezeth/creative-web-architect
   version: "1.1.0"
   standard: agentskills-v1
 ---

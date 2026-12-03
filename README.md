@@ -45,6 +45,7 @@ Built to the open **Agent Skills (`agentskills.io`)** specification with progres
 ```text
 creative-web-architect/
 ├── SKILL.md                                   # Core 5-phase instructions, Command Router & YAML metadata
+├── package.json                               # Enables zero-clone `npx github:Buezeth/creative-web-architect` install
 ├── README.md                                  # Installation, commands & usage guide
 ├── LICENSE                                    # MIT License
 ├── commands/                                  # Portable /cwa-* native slash command files
@@ -77,33 +78,47 @@ creative-web-architect/
 
 ## Installation (Works on Any AI Harness)
 
-### Option 1: Built-in Cross-Harness Installer (Local Clone)
-Requires Node.js 18+ (zero external npm packages). Automatically installs native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
+### Option 1: One-Command Install Directly from GitHub (Recommended)
+Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 9 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
 
 ```bash
-# See all supported harnesses and their discovery paths
-node scripts/install.mjs --list
-
-# Install into a specific project (universal .agents/skills — Antigravity, Codex, Cursor, etc.)
-node scripts/install.mjs --target agents --dest /path/to/your-project
-
 # Install globally for Antigravity, Claude Code, and Cursor (+ native slash commands)
-node scripts/install.mjs --target antigravity,claude,cursor --global
+npx -y github:Buezeth/creative-web-architect -- --target antigravity,claude,cursor --global
 
-# Install for all supported harnesses in a project
-node scripts/install.mjs --target all --dest /path/to/your-project
+# Install into the current web project (universal .agents/skills — Antigravity, Codex, Cursor, etc.)
+npx -y github:Buezeth/creative-web-architect -- --target agents
+
+# Install for ALL supported harnesses into the current project
+npx -y github:Buezeth/creative-web-architect -- --target all
+
+# List every supported harness and its exact discovery paths
+npx -y github:Buezeth/creative-web-architect -- --list
 ```
 
-Supported `--target` values: `agents`, `antigravity`, `claude`, `cursor`, `windsurf`, `codex`, `copilot`, `gemini`, `opencode`, or `all`. Add `--mode symlink` to link instead of copying, or `--dry-run` to preview destinations.
+*(The `--` separator ensures `npx` forwards flags like `--global` cleanly to the installer.)*
 
-### Option 2: `npx skills add` (When Hosted on GitHub)
-Because `SKILL.md` sits at the repository root, once pushed to GitHub it works directly with the `skills` CLI:
+Supported `--target` values: `agents`, `antigravity`, `claude`, `cursor`, `windsurf`, `codex`, `copilot`, `gemini`, `opencode`, or `all`. Add `--dest /path/to/project` to target another folder, or `--dry-run` to preview destinations without writing files.
+
+### Option 2: Agent Skills CLI (`npx skills add`)
+Because `SKILL.md` sits at the repository root, it works natively with the universal `skills` CLI:
 
 ```bash
-npx skills add <your-github-username>/creative-web-architect
+npx skills add Buezeth/creative-web-architect
 ```
 
-### Option 3: Manual Copy by Harness
+*(Note: `npx skills add` installs the skill folder itself; use Option 1 if you also want the native `/cwa-*` slash command files copied into `.claude/commands`, `.cursor/commands`, `.windsurf/workflows`, or `.opencode/commands`.)*
+
+### Option 3: Local Clone (For Symlinking or Customization)
+```bash
+git clone https://github.com/Buezeth/creative-web-architect.git
+cd creative-web-architect
+
+# Copy or symlink into a target project
+node scripts/install.mjs --target antigravity --dest /path/to/your-project
+node scripts/install.mjs --target claude,cursor --mode symlink --dest /path/to/your-project
+```
+
+### Option 4: Manual Copy by Harness
 
 Copy this folder (named `creative-web-architect`) into your harness's skills directory (and optionally copy `commands/cwa-*.md` into its native commands folder):
 
@@ -118,7 +133,7 @@ Copy this folder (named `creative-web-architect`) into your harness's skills dir
 | **Gemini CLI** | `.gemini/skills/creative-web-architect/` | Routed via `SKILL.md` (`cwa <cmd>`) | `~/.gemini/skills/creative-web-architect/` |
 | **OpenCode** | `.opencode/skills/creative-web-architect/` | `.opencode/commands/` (`/cwa-*`) | `~/.config/opencode/skills/creative-web-architect/` |
 
-### Option 4: Web Chat Interfaces (ChatGPT, Claude.ai, Gemini Web)
+### Option 5: Web Chat Interfaces (ChatGPT, Claude.ai, Gemini Web)
 Upload or paste `SKILL.md` into Project Instructions / Custom Gem / System Prompt, attach `references/` and `assets/` as knowledge files, and use the `cwa <cmd>` chat commands directly.
 
 ---
