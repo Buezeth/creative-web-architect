@@ -18,6 +18,7 @@ This reference defines the exact operational protocol for every `cwa` command. W
 | **`audit`** | `cwa audit [scene\|all]` | Run static code checks (`scripts/audit_project.mjs`) + manual UX/performance/accessibility QA pass. |
 | **`status`** | `cwa status` | Inspect `CREATIVE_SPEC.md` & `BUILD_LOG.md` (`scripts/cwa_status.mjs`) and show current progress + next recommended command. |
 | **`inspire`** | `cwa inspire [style\|mood]` | Curate 4–6 live reference websites from `references/inspiration-atlas.md` matching a mood/style, with what to study & UX cautions. |
+| **`study`** | `cwa study <url> <feature>` | Inspect a user-supplied website & specific feature, reverse-engineer how it's made, visualize it (`FEATURE_STUDIES/<slug>.md`), and recreate it for the user's app. |
 
 ---
 
@@ -184,3 +185,24 @@ Present **2 concrete realignment options** (Option A: Targeted Correction, Optio
    - **What to Study** (layout structure, scroll mechanic, micro-interaction, or typographic craft)
    - **What to Avoid** (any speed, affordance, or mobile caveat)
 4. Ask the user to pick **2–3 specific ingredients** they love across different sites so you can synthesize an original direction in `cwa plan`, `cwa realign`, or `cwa remix` (never clone a single site).
+
+---
+
+## Playbook 11: `study <url> <feature>`
+*Goal: Turn any user-supplied website feature into a documented, visualized engineering blueprint—then recreate and adapt it cleanly inside the user's own app.*
+
+1. Read `references/feature-deconstruction.md` and `assets/FEATURE_STUDY.template.md`.
+2. **Inspect the Feature (Harness-Adaptive):**
+   - If your harness has a live browser tool, open `<url>`, locate `<feature>`, and inspect Idle, Mid-Interaction, Settled, and Mobile states (plus DOM/CSS/Canvas/WebGL mechanics). Never bypass logins, paywalls, or CAPTCHAs.
+   - If browser access isn't available or the site is gated, use public documentation/source info if accessible—or ask the user for 2–3 keyframe screenshots (Before/During/After) or a short step-by-step description so you never hallucinate behavior.
+3. **Reverse-Engineer & Document (`FEATURE_STUDIES/<feature-slug>.md`):**
+   - Fill every section of `assets/FEATURE_STUDY.template.md`: Engineering mechanism (rendering medium, trigger, layout/math trick), UX flaws in the original we will improve, **Layer & Anatomy ASCII Diagram**, **Visual State Progression ASCII Storyboard (Desktop + Mobile)**, **Motion/Physics Keyframe Table**, and **Brand & App Adaptation Plan** (adapting strictly to the user's own palette, typography, copy, and assets—zero cloned identity).
+   - Validate the blueprint with:
+     ```bash
+     node <skill-dir>/scripts/validate_spec.mjs --study FEATURE_STUDIES/<feature-slug>.md
+     ```
+4. **FEATURE STUDY GATE — STOP:** Walk the user through the mechanics, ASCII layer/state diagrams, and adaptation plan. Do not write code until they confirm it accurately captures the feature and how it should fit their app.
+5. **Recreate, Audit & Integrate:**
+   - Implement the feature inside an isolated component/scene using the user's app design tokens (`CREATIVE_SPEC.md` if present, or their existing codebase styling).
+   - Run typecheck/build and `node <skill-dir>/scripts/audit_project.mjs <feature-path>`.
+   - Log the recreated feature in `BUILD_LOG.md` (if present) and pause for user testing (`cwa tune`, `cwa debug`, or `cwa realign`).

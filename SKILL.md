@@ -1,11 +1,11 @@
 ---
 name: creative-web-architect
 description: >-
-  Plan, visualize, build, debug, tune, and realign distinctive, award-worthy interactive websites
-  (spatial worlds, tactile objects, scroll-choreographed narratives, playful micro-interactions,
-  and crafted editorial experiences) one scene at a time instead of generic one-shot templates.
-  Use whenever a user asks to design, build, debug, or visually realign a unique portfolio,
-  creative landing page, interactive product showcase, studio site, or experiential web app.
+  Plan, visualize, build, debug, tune, realign, and study distinctive, award-worthy interactive
+  websites (spatial worlds, tactile objects, scroll-choreographed narratives, playful
+  micro-interactions, and crafted editorial experiences) one scene at a time instead of generic
+  one-shot templates. Use whenever a user asks to design, build, debug, visually realign a unique
+  website, or inspect and recreate a specific feature from a reference website they provide.
 license: MIT
 compatibility: >-
   Universal Agent Skills format (agentskills.io). Works with Antigravity, Claude Code, Cursor,
@@ -14,7 +14,7 @@ compatibility: >-
 metadata:
   author: Buezeth
   repository: https://github.com/Buezeth/creative-web-architect
-  version: "1.2.0"
+  version: "1.3.0"
   standard: agentskills-v1
 ---
 
@@ -54,6 +54,7 @@ Users can invoke any workflow step directly via chat (`cwa <cmd> ...`) or native
 | `cwa audit [scene\|all]` | Run `scripts/audit_project.mjs` + full UX, performance, mobile, and accessibility QA scorecard. |
 | `cwa status` | Run `scripts/cwa_status.mjs` to summarize current phase, scene progress, and next command. |
 | `cwa inspire [style\|mood]` | Curate 4–6 live reference websites from `references/inspiration-atlas.md` matching a mood/style. |
+| `cwa study <url> <feature>` | Inspect a user-supplied website feature, reverse-engineer & visualize how it works (`FEATURE_STUDIES/<slug>.md`), then recreate it adapted to the user's app. |
 
 ---
 
@@ -64,6 +65,7 @@ Load supporting files **only when entering the phase or command that needs them*
 | Phase / Command | Load These Files |
 | :--- | :--- |
 | **Any `cwa` Command** | [references/commands.md](./references/commands.md) |
+| **User-Supplied Reference Site / `cwa study`** | [references/feature-deconstruction.md](./references/feature-deconstruction.md), [assets/FEATURE_STUDY.template.md](./assets/FEATURE_STUDY.template.md) |
 | **Phase 1 — Discovery, Pitch & `cwa inspire`** | [references/archetypes.md](./references/archetypes.md), [references/inspiration-atlas.md](./references/inspiration-atlas.md) |
 | **Phase 2 — Visual & Motion Blueprint** | [references/visualization-guide.md](./references/visualization-guide.md), [references/ux-guardrails-and-qa.md](./references/ux-guardrails-and-qa.md), [assets/CREATIVE_SPEC.template.md](./assets/CREATIVE_SPEC.template.md) |
 | **Phase 3 — Stack, Scaffold & Style Tile** | [references/motion-and-interaction-recipes.md](./references/motion-and-interaction-recipes.md), [assets/SCENE_CHECKLIST.template.md](./assets/SCENE_CHECKLIST.template.md) |
@@ -87,6 +89,8 @@ Execute these phases in exact order. **Stop at every GATE and wait for explicit 
 3. **Personal World & Motifs:** What real-world environments, physical objects, hobbies, or cultural references belong to this story (e.g., café counter, botanical greenhouse, architectural scale model, CRT desk, field notebook)?
 4. **Assets & Medium Reality:** What assets exist or can be created—procedural code (HTML5 Canvas / SVG / CSS shaders), real photography/illustrations, or lightweight 3D models?
 5. **Playfulness vs. Speed Dial:** On a scale of 1–10, how experimental should the front door be vs. how quickly do visitors (e.g., busy recruiters or buyers) need direct scannability?
+
+*(If the user shares their own reference website URLs or specific features they want to recreate, read [references/feature-deconstruction.md](./references/feature-deconstruction.md) to inspect and break down those mechanics first, then weave them into the concepts—never cloning branding or copy.)*
 
 **Phase 1 Deliverable — Pitch 3 Distinct Concepts:**
 After receiving the user's answers, pitch **3 genuinely different concepts** (draw from different archetypes in [references/archetypes.md](./references/archetypes.md)). For each concept, define:

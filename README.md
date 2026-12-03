@@ -22,6 +22,7 @@ Invoke commands directly in chat (`cwa <cmd> ...`) in **any** harness, or via na
 | **`cwa audit [scene\|all]`** | `/cwa-audit` | Runs automated static scans (`scripts/audit_project.mjs`) + the full Phase 5 UX, performance, mobile, and accessibility QA scorecard. |
 | **`cwa status`** | `/cwa-status` | Runs `scripts/cwa_status.mjs` to inspect `CREATIVE_SPEC.md` & `BUILD_LOG.md` and show phase/scene progress plus the recommended next command. |
 | **`cwa inspire [style\|mood]`** | `/cwa-inspire` | Curates 4–6 verified live reference websites from `references/inspiration-atlas.md` (across 8 creative styles + 8 discovery directories) with what to study and UX pitfalls to avoid. |
+| **`cwa study <url> <feature>`** | `/cwa-study` | Inspects a website & specific feature you provide, reverse-engineers how it works, documents & visualizes it (`FEATURE_STUDIES/<slug>.md`), and recreates it adapted to your app's design system. |
 
 ---
 
@@ -59,19 +60,22 @@ creative-web-architect/
 │   ├── cwa-remix.md
 │   ├── cwa-audit.md
 │   ├── cwa-status.md
-│   └── cwa-inspire.md
+│   ├── cwa-inspire.md
+│   └── cwa-study.md
 ├── references/
-│   ├── commands.md                            # Exact step-by-step playbooks for all 10 commands
+│   ├── commands.md                            # Exact step-by-step playbooks for all 11 commands
 │   ├── archetypes.md                          # 6 creative archetypes + playfulness selection matrix
-│   ├── inspiration-atlas.md                   # 30+ verified live reference websites by style + 8 discovery directories
+│   ├── inspiration-atlas.md                   # 42 verified live reference websites by style + 8 discovery directories
+│   ├── feature-deconstruction.md              # Protocol & mechanic decoder for studying user-supplied websites
 │   ├── visualization-guide.md                 # ASCII wireframe grammar, scroll tracks, state maps & Style Tile
 │   ├── motion-and-interaction-recipes.md      # GSAP, Lenis, 60fps Canvas, lightweight 3D, grain & audio recipes
 │   └── ux-guardrails-and-qa.md                # Fast-path UX, affordances, reactive state, perf & QA checklists
 ├── assets/
 │   ├── CREATIVE_SPEC.template.md              # Structured Phase 2 blueprint template
+│   ├── FEATURE_STUDY.template.md              # Structured user-supplied feature study & visualization template
 │   └── SCENE_CHECKLIST.template.md            # Cross-session BUILD_LOG.md & Vision Realignment tracker
 └── scripts/
-    ├── validate_spec.mjs                      # Zero-dependency Phase 2 CREATIVE_SPEC.md validator
+    ├── validate_spec.mjs                      # Zero-dependency CREATIVE_SPEC.md & FEATURE_STUDIES validator
     ├── cwa_status.mjs                         # Zero-dependency project phase & scene status dashboard
     ├── audit_project.mjs                      # Zero-dependency static motion, asset & anti-slop code auditor
     └── install.mjs                            # Zero-dependency cross-harness skill & command installer CLI
@@ -82,7 +86,7 @@ creative-web-architect/
 ## Installation (Works on Any AI Harness)
 
 ### Option 1: One-Command Install Directly from GitHub (Recommended)
-Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 10 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
+Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 11 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
 
 ```bash
 # Install globally for Antigravity, Claude Code, and Cursor (+ native slash commands)
@@ -146,8 +150,9 @@ Upload or paste `SKILL.md` into Project Instructions / Custom Gem / System Promp
 Both you and your AI agent can run these directly in any web project:
 
 ```bash
-# 1. Validate Phase 2 CREATIVE_SPEC.md before scaffolding
+# 1. Validate Phase 2 CREATIVE_SPEC.md (or a Feature Study) before coding
 node path/to/creative-web-architect/scripts/validate_spec.mjs CREATIVE_SPEC.md
+node path/to/creative-web-architect/scripts/validate_spec.mjs --study FEATURE_STUDIES/scroll-zoom-portal.md
 
 # 2. Check project phase, approved vs. pending scenes, and next recommended command
 node path/to/creative-web-architect/scripts/cwa_status.mjs
@@ -178,6 +183,9 @@ AI:  [Adjusts easing/scrub/Web Audio cue -> Reports exact parameter deltas]
 
 You: cwa debug 02 the sticky gallery jumps slightly when scrolling back up on mobile
 AI:  [Runs audit_project.mjs -> Identifies overflow/matchMedia root cause -> Applies surgical fix -> Logs fix]
+
+You: cwa study https://example-studio.com the curved horizontal showcase that zooms into a card on click
+AI:  [Inspects feature -> Reverse-engineers scroll/FLIP mechanics -> Writes & validates FEATURE_STUDIES/curved-zoom-showcase.md with Layer & State ASCII diagrams -> Waits at FEATURE STUDY GATE -> Recreates adapted to your app's design tokens -> Audits 60fps]
 
 You: cwa audit all
 AI:  [Runs static scanner + full Phase 5 QA scorecard]
