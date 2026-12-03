@@ -21,6 +21,7 @@ Invoke commands directly in chat (`cwa <cmd> ...`) in **any** harness, or via na
 | **`cwa remix <scene>`** | `/cwa-remix` | **Anti-Slop Rescue:** Pitches 3 bolder editorial, scroll-choreographed, or playful upgrades when a working scene still feels too generic. |
 | **`cwa audit [scene\|all]`** | `/cwa-audit` | Runs automated static scans (`scripts/audit_project.mjs`) + the full Phase 5 UX, performance, mobile, and accessibility QA scorecard. |
 | **`cwa status`** | `/cwa-status` | Runs `scripts/cwa_status.mjs` to inspect `CREATIVE_SPEC.md` & `BUILD_LOG.md` and show phase/scene progress plus the recommended next command. |
+| **`cwa inspire [style\|mood]`** | `/cwa-inspire` | Curates 4–6 verified live reference websites from `references/inspiration-atlas.md` (across 8 creative styles + 8 discovery directories) with what to study and UX pitfalls to avoid. |
 
 ---
 
@@ -57,10 +58,12 @@ creative-web-architect/
 │   ├── cwa-tune.md
 │   ├── cwa-remix.md
 │   ├── cwa-audit.md
-│   └── cwa-status.md
+│   ├── cwa-status.md
+│   └── cwa-inspire.md
 ├── references/
-│   ├── commands.md                            # Exact step-by-step playbooks for all 9 commands
+│   ├── commands.md                            # Exact step-by-step playbooks for all 10 commands
 │   ├── archetypes.md                          # 6 creative archetypes + playfulness selection matrix
+│   ├── inspiration-atlas.md                   # 30+ verified live reference websites by style + 8 discovery directories
 │   ├── visualization-guide.md                 # ASCII wireframe grammar, scroll tracks, state maps & Style Tile
 │   ├── motion-and-interaction-recipes.md      # GSAP, Lenis, 60fps Canvas, lightweight 3D, grain & audio recipes
 │   └── ux-guardrails-and-qa.md                # Fast-path UX, affordances, reactive state, perf & QA checklists
@@ -79,7 +82,7 @@ creative-web-architect/
 ## Installation (Works on Any AI Harness)
 
 ### Option 1: One-Command Install Directly from GitHub (Recommended)
-Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 9 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
+Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 10 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
 
 ```bash
 # Install globally for Antigravity, Claude Code, and Cursor (+ native slash commands)

@@ -1,6 +1,6 @@
 # Creative Website Archetypes
 
-Use this reference during **Phase 1 (Discovery & Concept Pitch)** to pitch 3 genuinely distinct concepts—never 3 variations of the same layout.
+Use this reference during **Phase 1 (Discovery & Concept Pitch)** to pitch 3 genuinely distinct concepts—never 3 variations of the same layout. Pair each archetype with concrete live website examples from [inspiration-atlas.md](./inspiration-atlas.md).
 
 These 6 archetypes capture what separates memorable, award-worthy websites from generic AI templates: **each site commits to an unmistakable spatial, tactile, or editorial identity while protecting usability.**
 

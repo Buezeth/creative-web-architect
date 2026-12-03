@@ -14,7 +14,7 @@ compatibility: >-
 metadata:
   author: Buezeth
   repository: https://github.com/Buezeth/creative-web-architect
-  version: "1.1.0"
+  version: "1.2.0"
   standard: agentskills-v1
 ---
 
@@ -53,6 +53,7 @@ Users can invoke any workflow step directly via chat (`cwa <cmd> ...`) or native
 | `cwa remix <scene>` | Anti-slop rescue: pitch 3 bolder spatial/scroll/interactive upgrades for a generic-feeling scene. |
 | `cwa audit [scene\|all]` | Run `scripts/audit_project.mjs` + full UX, performance, mobile, and accessibility QA scorecard. |
 | `cwa status` | Run `scripts/cwa_status.mjs` to summarize current phase, scene progress, and next command. |
+| `cwa inspire [style\|mood]` | Curate 4–6 live reference websites from `references/inspiration-atlas.md` matching a mood/style. |
 
 ---
 
@@ -63,7 +64,7 @@ Load supporting files **only when entering the phase or command that needs them*
 | Phase / Command | Load These Files |
 | :--- | :--- |
 | **Any `cwa` Command** | [references/commands.md](./references/commands.md) |
-| **Phase 1 — Discovery & Pitch** | [references/archetypes.md](./references/archetypes.md) |
+| **Phase 1 — Discovery, Pitch & `cwa inspire`** | [references/archetypes.md](./references/archetypes.md), [references/inspiration-atlas.md](./references/inspiration-atlas.md) |
 | **Phase 2 — Visual & Motion Blueprint** | [references/visualization-guide.md](./references/visualization-guide.md), [references/ux-guardrails-and-qa.md](./references/ux-guardrails-and-qa.md), [assets/CREATIVE_SPEC.template.md](./assets/CREATIVE_SPEC.template.md) |
 | **Phase 3 — Stack, Scaffold & Style Tile** | [references/motion-and-interaction-recipes.md](./references/motion-and-interaction-recipes.md), [assets/SCENE_CHECKLIST.template.md](./assets/SCENE_CHECKLIST.template.md) |
 | **Phase 4 — Scene-by-Scene Build / Debug / Tune** | Relevant recipe in [references/motion-and-interaction-recipes.md](./references/motion-and-interaction-recipes.md) + checks in [references/ux-guardrails-and-qa.md](./references/ux-guardrails-and-qa.md) |
@@ -79,7 +80,7 @@ Execute these phases in exact order. **Stop at every GATE and wait for explicit 
 
 ### PHASE 1: Discovery & Concept Pitch
 
-**Before pitching ideas or proposing code**, read [references/archetypes.md](./references/archetypes.md) and ask the user **5 focused questions** (skip any the user already answered clearly):
+**Before pitching ideas or proposing code**, read [references/archetypes.md](./references/archetypes.md) and [references/inspiration-atlas.md](./references/inspiration-atlas.md), then ask the user **5 focused questions** (skip any the user already answered clearly):
 
 1. **Subject & Goal:** Who or what is this site for, and what is the single most important visitor action (hire, buy, explore work, read docs, book a call)?
 2. **Personality & Mood:** What 3 concrete adjectives capture the vibe (e.g., *sunlit / tactile / witty*, *retro-hardware / nostalgic / crisp*, *architectural / calm / editorial*)?
@@ -95,6 +96,7 @@ After receiving the user's answers, pitch **3 genuinely different concepts** (dr
 - **Signature Scroll / Navigation Mechanic** (how movement through the site feels)
 - **Memorable Easter Egg or Playful CTA** (e.g., receipt order form, interactive plant, mini-game, clickable mascot)
 - **Fast-Path Escape Hatch** (how an impatient visitor gets straight to key info in 1 click)
+- **Live Style Touchpoints** (1–2 real reference URLs from [references/inspiration-atlas.md](./references/inspiration-atlas.md) illustrating the craft level or mechanic—never cloning them)
 - **Asset & Tech Feasibility** (why we can build it cleanly at 60fps with zero broken placeholders)
 
 > **GATE 1 — STOP:** Ask the user to pick one concept, remix elements across concepts, or adjust the ambition level. Do not proceed until they confirm.

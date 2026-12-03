@@ -17,6 +17,7 @@ This reference defines the exact operational protocol for every `cwa` command. W
 | **`remix`** | `cwa remix <scene>` | Anti-slop rescue: pitch 3 bolder tactile/spatial/interactive upgrades when a working scene still feels too generic. |
 | **`audit`** | `cwa audit [scene\|all]` | Run static code checks (`scripts/audit_project.mjs`) + manual UX/performance/accessibility QA pass. |
 | **`status`** | `cwa status` | Inspect `CREATIVE_SPEC.md` & `BUILD_LOG.md` (`scripts/cwa_status.mjs`) and show current progress + next recommended command. |
+| **`inspire`** | `cwa inspire [style\|mood]` | Curate 4–6 live reference websites from `references/inspiration-atlas.md` matching a mood/style, with what to study & UX cautions. |
 
 ---
 
@@ -98,7 +99,7 @@ Ask the user to clarify *where* the disconnect lives (skip dimensions the user a
 4. **Motion & Scroll Feel** — Too slow, too chaotic, too rigid, wrong scroll mechanic?
 5. **Interaction & Usability** — Confusing affordances, missing shortcut, unexpected click/drag behavior?
 
-*(If the user has a reference screenshot, sketch, URL, or rough analogy—invite it here!)*
+*(If the user has a reference screenshot, sketch, URL, or rough analogy—invite it here! You can also pull 2–3 contrasting reference URLs from `references/inspiration-atlas.md` so the user can point to an exact live visual benchmark instead of describing vibes in prose.)*
 
 ### Step 3: Propose a Visual Diff BEFORE Coding
 Present **2 concrete realignment options** (Option A: Targeted Correction, Option B: Bolder Alternative). For the recommended option, show:
@@ -168,3 +169,18 @@ Present **2 concrete realignment options** (Option A: Targeted Correction, Optio
    - Approved vs. Pending scenes
    - Any open critiques or recorded vision realignments
    - The **exact recommended next `cwa` command** to keep momentum.
+
+---
+
+## Playbook 10: `inspire [style|mood]`
+*Goal: Build a shared visual vocabulary using real, live reference websites before planning, remixing, or realigning.*
+
+1. Read `references/inspiration-atlas.md`.
+2. Based on the user's requested style, mood, or industry (or if blank, ask what mood/audience they have in mind and show the 8 style categories):
+   - Select **4–6 real reference URLs** from matching style categories plus **1 unexpected wildcard** that could create a memorable hybrid.
+   - Include **2–3 relevant live discovery directories** from the Atlas (e.g., Godly, Hoverstat.es, Minimal Gallery, Codrops) if they want to browse further.
+3. For each recommended website, briefly call out:
+   - **Live URL**
+   - **What to Study** (layout structure, scroll mechanic, micro-interaction, or typographic craft)
+   - **What to Avoid** (any speed, affordance, or mobile caveat)
+4. Ask the user to pick **2–3 specific ingredients** they love across different sites so you can synthesize an original direction in `cwa plan`, `cwa realign`, or `cwa remix` (never clone a single site).
