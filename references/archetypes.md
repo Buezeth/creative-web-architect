@@ -88,13 +88,13 @@ These 6 archetypes capture what separates memorable, award-worthy websites from 
 
 ---
 
-## Selecting Archetypes Using the Playfulness Dial (1–10)
+## Selecting Archetypes Using the Playfulness Preset / Dial (1–10)
 
-| User's Playfulness Dial | Recommended Primary Archetypes | Pitch Mix Strategy |
+| Discovery Selection / Dial | Recommended Primary Archetypes | Pitch Mix Strategy |
 | :--- | :--- | :--- |
-| **1–3 (Ultra-scannable / Executive)** | #6 Crafted Editorial, #1 Split-Stage Hybrid, #5 Minimalist + Micro-World | Pitch 1 Editorial, 1 Minimalist + Subtle Toy, 1 Clean Split-Stage |
-| **4–7 (Memorable + Recruiter-Friendly)** | #1 Split-Stage Hybrid, #5 Minimalist + Micro-World, #3 Scroll Narrative | Pitch 1 Split-Stage, 1 Scroll Story, 1 Minimalist + Signature Interactive Toy |
-| **8–10 (Showstopper / Experimental)** | #2 Spatial World, #4 Tactile Hardware, #3 Scroll Narrative | Pitch 1 Spatial World (with Fast-Path List), 1 Tactile Object, 1 Bold Scroll Film |
+| **Clean & ultra-scannable (1–3)** | #6 Crafted Editorial, #1 Split-Stage Hybrid, #5 Minimalist + Micro-World | Pitch 1 Editorial, 1 Minimalist + Subtle Toy, 1 Clean Split-Stage |
+| **Balanced & recruiter-friendly (4–7)** | #1 Split-Stage Hybrid, #5 Minimalist + Micro-World, #3 Scroll Narrative | Pitch 1 Split-Stage, 1 Scroll Story, 1 Minimalist + Signature Interactive Toy |
+| **Bold & experimental (8–10)** | #2 Spatial World, #4 Tactile Hardware, #3 Scroll Narrative | Pitch 1 Spatial World (with Fast-Path List), 1 Tactile Object, 1 Bold Scroll Film |
 
 ---
 

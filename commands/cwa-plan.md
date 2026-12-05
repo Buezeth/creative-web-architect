@@ -8,5 +8,6 @@ User context / topic: `$ARGUMENTS`
 
 Remember:
 - Never jump to coding.
-- Ask the 5 discovery questions, pitch 3 distinct concepts across different archetypes, and **STOP at GATE 1**.
-- After concept approval, write `CREATIVE_SPEC.md` using `assets/CREATIVE_SPEC.template.md`, validate it with `scripts/validate_spec.mjs`, and **STOP at GATE 2**.
+- **Do NOT dump a wall of open-ended text questions.** Use your harness's native interactive multiple-choice question tool (`ask_question`, `AskUserQuestion`, or equivalent) to ask **3–4 quick selectable discovery questions** (tailored to the project/prompt, skipping anything already answered, and keeping custom free-text available via the UI's built-in `Other` option; fall back to compact lettered choices only if no interactive question tool exists).
+- Pitch 3 distinct concepts across different archetypes, then use an interactive choice prompt and **STOP at GATE 1**.
+- After concept approval, write `CREATIVE_SPEC.md` using `assets/CREATIVE_SPEC.template.md`, validate it with `scripts/validate_spec.mjs`, then present an interactive approval/edit choice and **STOP at GATE 2**.

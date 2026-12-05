@@ -7,6 +7,6 @@ Activate the `creative-web-architect` skill and execute **Playbook 10 (`inspire`
 Requested style / mood / industry: `$ARGUMENTS`
 
 Remember:
-- Read `references/inspiration-atlas.md` and select 4–6 concrete, live reference websites matching the user's mood (plus 1 contrasting wildcard and relevant discovery directories).
+- Read `references/inspiration-atlas.md` (if `$ARGUMENTS` is blank, use an interactive multi-select question tool to pick 1–2 mood/style directions with built-in `Other` custom input) and select 4–6 concrete, live reference websites matching the user's mood (plus 1 contrasting wildcard and relevant discovery directories).
 - For each site, explain **what specific mechanic or visual craft to study** and **what UX pitfall to avoid**.
-- Ask the user which 2–3 ingredients they want to synthesize into an original concept (never clone one site verbatim).
+- Use a multi-select interactive question (`ask_question` / `AskUserQuestion`, with built-in `Other` custom input) listing the standout mechanics/ingredients from those curated sites so the user can check off 2–3 favorites to synthesize into an original concept (never clone one site verbatim).

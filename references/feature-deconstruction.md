@@ -24,9 +24,10 @@ Inspect the target feature using the strongest capability available in your curr
 2. **Tier B — Web Search / Fetch Only:**
    - Check public HTML/CSS/documentation or case-study breakdowns of the feature. Never invent or hallucinate interactions you couldn't observe.
 3. **Tier C — User-Provided Visuals (Universal Fallback):**
-   - If the harness has no browser access or the URL is inaccessible, ask the user for **either**:
-     - 2–3 screenshots (Before / During / After), **or**
-     - A 5-second screen recording / brief step-by-step description (*"When I scroll past X, Y zooms in while Z pins..."*).
+   - If the harness has no browser access or the URL is inaccessible, use an interactive choice prompt (`ask_question` / `AskUserQuestion`, with built-in `Other` input) to let the user pick how to proceed:
+     - *Share 2–3 screenshots (Before / During / After)*
+     - *Describe the interaction step-by-step* (e.g., *"When I scroll past X, Y zooms in while Z pins..."*)
+     - *Design a best-practice recreation from the mechanic name & refine together*
    - Confirm your understanding of the mechanics before drafting the Feature Study.
 
 ---
@@ -60,7 +61,7 @@ Never jump from inspecting a site straight into coding the feature. Create a con
 4. **Motion & Physics Keyframe Table:** Exact triggers, `From → To` values, easing/spring/scrub math, GPU properties, and `prefers-reduced-motion` behavior.
 5. **App Integration & Brand Adaptation Map:** Maps the mechanic directly onto the user's app (design tokens from `CREATIVE_SPEC.md` or existing codebase, real content/data, isolated component path, and zero external asset dependencies).
 
-> **FEATURE STUDY GATE — STOP:** Walk the user through the documented breakdown and ASCII diagrams. Confirm the mechanics and brand adaptation match their intent before writing code.
+> **FEATURE STUDY GATE — STOP:** Walk the user through the documented breakdown and ASCII diagrams, then use an interactive choice prompt (`ask_question` / `AskUserQuestion`, with built-in `Other` input) to let them pick: *(Recommended) Approve blueprint & build the feature*, *Adjust motion feel, triggers, or mobile adaptation first*, or *Change how it integrates with my app & tokens*. Do not write code until confirmed.
 
 ---
 
@@ -69,4 +70,4 @@ Never jump from inspecting a site straight into coding the feature. Create a con
 1. Build the feature in an isolated module (e.g., `src/components/<FeatureName>/` or `src/scenes/<SceneName>/`) styled exclusively with the user's own design tokens and content.
 2. Wire it cleanly into the target page/scene without disrupting neighboring sections.
 3. Run typecheck/build and `node <skill-dir>/scripts/audit_project.mjs <feature-path>`.
-4. Log the completed study and component path in `BUILD_LOG.md` (if present) and pause for user testing (`cwa tune`, `cwa debug`, or `cwa realign`).
+4. Log the completed study and component path in `BUILD_LOG.md` (if present) and pause with an interactive review choice: *(Recommended) Approve & keep feature*, *Tune motion feel (`cwa tune`)*, *Realign visuals (`cwa realign`)*, or *Debug a glitch (`cwa debug`)* (plus `Other`).

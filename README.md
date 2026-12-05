@@ -12,7 +12,7 @@ Invoke commands directly in chat (`cwa <cmd> ...`) in **any** harness, or via na
 
 | Command | Native Slash Command | What It Does |
 | :--- | :--- | :--- |
-| **`cwa plan [topic]`** | `/cwa-plan` | Runs Phase 1 (5 discovery questions + 3 distinct concept pitches) and Phase 2 (validated `CREATIVE_SPEC.md` with ASCII wireframes & scroll keyframes). |
+| **`cwa plan [topic]`** | `/cwa-plan` | Runs Phase 1 (3–4 quick interactive multiple-choice discovery questions with custom input + 3 distinct concept pitches) and Phase 2 (validated `CREATIVE_SPEC.md` with ASCII wireframes & scroll keyframes). |
 | **`cwa scaffold`** | `/cwa-scaffold` | Runs Phase 3 (minimal right-sized stack, isolated scene modules, `BUILD_LOG.md`, and a **Live Style Tile** preview in your browser). |
 | **`cwa build <scene\|next>`** | `/cwa-build` | Builds strictly **one** scene from `CREATIVE_SPEC.md` (e.g., `cwa build 02` or `cwa build next`), self-verifies 60fps & mobile, updates `BUILD_LOG.md`, and pauses for critique. |
 | **`cwa debug <scene> [issue]`** | `/cwa-debug` | Runs static code scans + surgical root-cause debugging for scroll pins, FPS lag, Canvas DPR/clicks, 3D glitches, reactive state, or mobile touch traps without breaking other scenes. |
@@ -28,11 +28,11 @@ Invoke commands directly in chat (`cwa <cmd> ...`) in **any** harness, or via na
 
 ## How the 5-Phase Gatekeeper Workflow Works
 
-Every phase ends with a hard **GATE**—the agent must pause and get your approval before moving forward:
+Every phase ends with a hard **GATE**—the agent pauses with interactive multiple-choice prompts (keeping custom free-text available via **Other**, with compact lettered fallback in text-only harnesses) so you can approve, tune, realign, or branch in one click:
 
 | Phase | What Happens | Deliverable |
 | :--- | :--- | :--- |
-| **Phase 1: Discovery & Pitch** | Asks 5 focused questions about subject, mood, personal motifs, asset reality, and playfulness dial; pitches **3 distinct concepts** from different archetypes. | 3 Bold Concepts |
+| **Phase 1: Discovery & Pitch** | Asks 3–4 quick interactive multiple-choice questions (with custom free-text `Other` input) about goal, mood, playfulness tier, and visual assets; pitches **3 distinct concepts** from different archetypes. | 3 Bold Concepts |
 | **Phase 2: Visual & Motion Blueprint** | Creates `CREATIVE_SPEC.md` with design tokens, asset matrix, **Desktop + Mobile ASCII wireframes**, scroll keyframe tables, state/navigation map, and UX guardrails. Validated via `scripts/validate_spec.mjs`. | Validated `CREATIVE_SPEC.md` |
 | **Phase 3: Stack, Scaffold & Style Tile** | Picks the lightest right-sized stack, scaffolds isolated scene modules, initializes `BUILD_LOG.md`, and builds a **Live Style Tile** so you verify fonts, palette, textures, and easing curves in the browser first. | Modular Scaffold + Style Tile |
 | **Phase 4: Scene-by-Scene Build** | Builds **strictly ONE scene per iteration**, verifying 60fps GPU transforms, clear affordances, reactive state, mobile touch, and reduced motion before asking for your critique. | Approved Scenes + `BUILD_LOG.md` |
@@ -167,7 +167,7 @@ node path/to/creative-web-architect/scripts/audit_project.mjs src
 
 ```text
 You: cwa plan personal portfolio for a creative developer who loves analog cameras and botanical gardens
-AI:  [Asks 5 focused questions -> Pitches 3 distinct concepts -> Waits at GATE 1 -> Writes & validates CREATIVE_SPEC.md -> Waits at GATE 2]
+AI:  [Asks 3–4 quick clickable questions (with custom Other input) -> Pitches 3 distinct concepts -> Interactive pick at GATE 1 -> Writes & validates CREATIVE_SPEC.md -> Waits at GATE 2]
 
 You: cwa scaffold
 AI:  [Scaffolds Vite + GSAP + Canvas + BUILD_LOG.md + Live Style Tile -> Waits at GATE 3]

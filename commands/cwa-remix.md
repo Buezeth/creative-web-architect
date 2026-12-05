@@ -7,5 +7,5 @@ Activate the `creative-web-architect` skill and execute **Playbook 7 (`remix`)**
 Target scene: `$ARGUMENTS`
 
 Remember:
-- Diagnose why the scene currently feels generic against `CREATIVE_SPEC.md`'s Anti-Slop Contract.
-- Pitch 3 concrete self-contained upgrades (Editorial/Typographic, Scroll/Motion, Playful/Interactive) and **STOP** for user selection before updating `CREATIVE_SPEC.md` and implementing.
+- If `$ARGUMENTS` is blank, use an interactive choice prompt listing built scenes to pick which scene to remix. Diagnose why the scene currently feels generic against `CREATIVE_SPEC.md`'s Anti-Slop Contract.
+- Pitch 3 concrete self-contained upgrades (Editorial/Typographic, Scroll/Motion, Playful/Interactive), then use an interactive multiple-choice prompt (`ask_question` / `AskUserQuestion`, with built-in `Other` custom input) and **STOP** for user selection before updating `CREATIVE_SPEC.md` and implementing.
