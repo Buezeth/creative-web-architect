@@ -85,15 +85,19 @@ creative-web-architect/
 
 ## Installation (Works on Any AI Harness)
 
-### Option 1: One-Command Install Directly from GitHub (Recommended)
-Requires Node.js 18+ (no clone, zero external npm dependencies). Automatically installs both the skill **and** the 11 native `/cwa-*` slash commands for harnesses that support them (pass `--no-commands` to skip):
+### Option 1: Interactive One-Command Install from GitHub (Recommended)
+Requires Node.js 18+ (no clone, zero external npm dependencies). Run one command inside your project folder to launch the **interactive setup wizard**—it auto-detects installed harnesses on your machine and lets you pick which AI harness(es) you're working with, project-local vs. global scope, and native `/cwa-*` slash commands (with a destination preview before writing files):
+
+```bash
+npx -y github:Buezeth/creative-web-architect
+```
+
+**Non-Interactive / Scripted Install (Optional Flags):**
+Pass `--target` to skip the wizard (e.g., for CI or quick repeat installs; the `--` separator ensures `npx` forwards flags cleanly):
 
 ```bash
 # Install globally for Antigravity, Claude Code, and Cursor (+ native slash commands)
 npx -y github:Buezeth/creative-web-architect -- --target antigravity,claude,cursor --global
-
-# Install into the current web project (universal .agents/skills — Antigravity, Codex, Cursor, etc.)
-npx -y github:Buezeth/creative-web-architect -- --target agents
 
 # Install for ALL supported harnesses into the current project
 npx -y github:Buezeth/creative-web-architect -- --target all
@@ -102,9 +106,7 @@ npx -y github:Buezeth/creative-web-architect -- --target all
 npx -y github:Buezeth/creative-web-architect -- --list
 ```
 
-*(The `--` separator ensures `npx` forwards flags like `--global` cleanly to the installer.)*
-
-Supported `--target` values: `agents`, `antigravity`, `claude`, `cursor`, `windsurf`, `codex`, `copilot`, `gemini`, `opencode`, or `all`. Add `--dest /path/to/project` to target another folder, or `--dry-run` to preview destinations without writing files.
+Supported `--target` values: `antigravity`, `claude`, `cursor`, `windsurf`, `codex`, `copilot`, `gemini`, `opencode`, `agents`, or `all`. Add `--dest /path/to/project` to target another folder, `--no-commands` to skip `/cwa-*` files, `--yes` for non-interactive defaults, or `--dry-run` to preview destinations without writing files.
 
 ### Option 2: Agent Skills CLI (`npx skills add`)
 Because `SKILL.md` sits at the repository root, it works natively with the universal `skills` CLI:
@@ -120,9 +122,11 @@ npx skills add Buezeth/creative-web-architect
 git clone https://github.com/Buezeth/creative-web-architect.git
 cd creative-web-architect
 
-# Copy or symlink into a target project
-node scripts/install.mjs --target antigravity --dest /path/to/your-project
-node scripts/install.mjs --target claude,cursor --mode symlink --dest /path/to/your-project
+# Interactive wizard targeting another project (lets you pick harness, scope & copy vs. symlink)
+node scripts/install.mjs --dest /path/to/your-project
+
+# Or non-interactive direct install / symlink
+node scripts/install.mjs --target antigravity --mode symlink --dest /path/to/your-project
 ```
 
 ### Option 4: Manual Copy by Harness
